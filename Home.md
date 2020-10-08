@@ -1,1 +1,1 @@
-Welcome to the nightingale wiki!
+请先读完Readme再来看这个wiki~
