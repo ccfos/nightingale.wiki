@@ -9,7 +9,7 @@
 }
 ```
 
-2、`/api/portal`相关接口会进行鉴权，采用basic auth方式
+2、需要鉴权才能访问的接口，可以采用basic auth方式
 
 ```bash
 # 比如使用curl可以这么测试：
