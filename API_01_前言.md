@@ -13,7 +13,7 @@
 
 ```bash
 # 比如使用curl可以这么测试：
-curl -u root:1234 localhost/api/portal/self/profile
+curl -u root:1234 localhost/api/rdb/self/profile
 ```
 
 上例中假设采用root账号（密码1234）来测试。实际生产环境，我们可以创建几个虚拟账号，权限设置为超管，用这几个虚拟账号来作为调用方鉴权账号
