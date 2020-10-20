@@ -9,14 +9,14 @@
 }
 ```
 
-2、需要鉴权才能访问的接口，可以采用basic auth方式
+2、需要鉴权才能访问的接口，可以采用token认证方式，token放到header里，token从个人信息-密钥管理获取
 
 ```bash
 # 比如使用curl可以这么测试：
-curl -u root:1234 localhost/api/rdb/self/profile
+curl -H "X-User-Token: xxxx" localhost/api/rdb/self/profile
 ```
 
-上例中假设采用root账号（密码1234）来测试。实际生产环境，我们可以创建几个虚拟账号，权限设置为超管，用这几个虚拟账号来作为调用方鉴权账号
+实际生产环境，我们可以创建几个虚拟账号，权限设置为超管，用这几个虚拟账号来作为调用方鉴权账号
 
 3、Nightingale各个模块前面会有一个nginx，所以所有接口的地址默认为nginx的地址。如果想直接调用后端模块，也未尝不可，注意做好负载均衡和失败重试即可。
 
