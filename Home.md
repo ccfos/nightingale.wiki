@@ -1,1 +1,1 @@
-请先读完Readme再来看这个wiki~相关pages在右侧~
+请先读完Readme再来看这个wiki，相关pages在右侧
