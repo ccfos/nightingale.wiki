@@ -28,7 +28,7 @@
   - groups： 升级之后发送的告警信息接收组
 
 ### 创建策略
-`POST /api/portal/stra`
+`POST /api/mon/stra`
 
 请求样例
 ```json
@@ -76,7 +76,7 @@
 ```
 
 ### 更新策略
-`PUT /api/portal/stra`
+`PUT /api/mon/stra`
 
 请求样例
 ```json
@@ -125,7 +125,7 @@
 ```
 
 ### 删除策略
-`DELETE /api/portal/stra`
+`DELETE /api/mon/stra`
 
 请求样例
 ```json
@@ -142,7 +142,7 @@
 ```
 
 ### 查看所有策略
-`GET /api/portal/stra?nid=1`   
+`GET /api/mon/stra?nid=1`   
 nid：服务树节点id，选填，不填则获取所有策略
 
 返回样例
@@ -201,7 +201,7 @@ nid：服务树节点id，选填，不填则获取所有策略
 ```
 
 ### 查看单个策略
-`GET /api/portal/stra/:sid`
+`GET /api/mon/stra/:sid`
 
 返回样例
 ```json
@@ -258,7 +258,7 @@ nid：服务树节点id，选填，不填则获取所有策略
 ```
 
 ### 查看所有生效策略
-`GET /api/portal/stras/effective?all=1`
+`GET /api/mon/stras/effective?all=1`
 
 返回样例
 ```json
@@ -316,7 +316,7 @@ nid：服务树节点id，选填，不填则获取所有策略
 ```
 
 ### 查看未恢复告警历史
-`GET /api/portal/event/cur?limit=10&nodepath=mon.monapi&p=1&stime=1584427852&etime=1584435052`   
+`GET /api/mon/event/cur?limit=10&nodepath=mon.monapi&p=1&stime=1584427852&etime=1584435052`   
 参数说明
 - limit 返回个数
 - p 页数
@@ -395,7 +395,7 @@ nid：服务树节点id，选填，不填则获取所有策略
 ```
 
 ### 查看全部告警历史
-`GET /api/portal/event/his?limit=10&nodepath=mon.monapi&p=1&stime=1584427852&etime=1584435052`   
+`GET /api/mon/event/his?limit=10&nodepath=mon.monapi&p=1&stime=1584427852&etime=1584435052`   
 参数说明
 - limit 返回个数
 - p 页数
@@ -474,7 +474,7 @@ nid：服务树节点id，选填，不填则获取所有策略
 ```
 
 ### 创建告警屏蔽
-`POST /api/portal/maskconf`   
+`POST /api/mon/maskconf`   
 请求样例
 ```json
 {
@@ -490,11 +490,11 @@ nid：服务树节点id，选填，不填则获取所有策略
 ```
 
 ### 解除告警屏蔽
-`DELETE /api/portal/maskconf/:id` 
+`DELETE /api/mon/maskconf/:id` 
 - id：屏蔽配置id  
 
 ### 查看告警屏蔽
-`GET /api/portal/node/:id/maskconf`   
+`GET /api/mon/node/:id/maskconf`   
 
 返回样例
 ```json
