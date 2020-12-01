@@ -5,11 +5,13 @@
 
 
 body数据：
+```json
 {
 	"tos": ["xx1","xx2"],
 	"subject": "test",
 	"content": "alert test xxxx"
 }
+```
 
 
 # 一、IM
