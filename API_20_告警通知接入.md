@@ -16,13 +16,13 @@ body数据：
 
 # 一、IM
 ## 1. API方式
-(1)方法： post
+- **(1)方法**： POST
 
-(2)header: application/json
+- **(2)header**: application/json
 
-(3)body: body数据
+- **(3)body**: body数据
 
-(4)配置方式：rdb.yml -> sender -> im(way:api;api:http://xxxx:8890/im)
+- **(4)配置方式**：rdb.yml -> sender -> im(way:api;api:http://xxxx:8890/im)
 
 ## 2. Shell方式
 (1)参数1：字符串  告警接受人，多个逗号隔开
