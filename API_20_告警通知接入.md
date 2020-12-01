@@ -15,82 +15,82 @@ body数据：
 
 
 # 一、IM
-## 1. API方式
-- **(1)方法**： POST
+## 1. API
+- **方法**： POST
 
-- **(2)header**: application/json
+- **header**: application/json
 
-- **(3)body**: body数据
+- **body**: body数据
 
-- **(4)配置方式**：rdb.yml -> sender -> im(way:api;api:http://xxxx:8890/im)
+- **配置方式**：rdb.yml -> sender -> im(way:api;api:http://xxxx:8890/im)
 
-## 2. Shell方式
-(1)参数1：字符串  告警接受人，多个逗号隔开
+## 2. Shell
+- **参数1**：字符串  告警接受人，多个逗号隔开
 
-(2)参数2：字符串  告警内容
+- **参数2**：字符串  告警内容
 
-(3)配置方式：rdb.yml -> sender -> im(way:shell)
+- **配置方式**：rdb.yml -> sender -> im(way:shell)
 
-(4)Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_im
+- **Shell脚本名称与路径**：n9e-rdb二进制同级下的script目录下send_im
 
 
 # 二、MAIL
 
 ## 1. API
-(1)方法： post
+- **方法**： POST
 
-(2)header: application/json
+- **header**: application/json
 
-(3)body: body数据
+- **body**: body数据
 
-(4)配置方式：rdb.yml -> sender -> mail(way:api;api:http://xxxx:8891/mail)
+- **配置方式**：rdb.yml -> sender -> mail(way:api;api:http://xxxx:8891/mail)
 
-## 2. Shell方式
-(1)参数1：字符串  告警接受人，多个逗号隔开
+## 2. Shell
+- **参数1**：字符串  告警接受人，多个逗号隔开
 
-(2)参数2：字符串  告警标题
+- **参数2**：字符串  告警标题
 
-(3)参数3：字符串  写入告警内容的文件路径
+- **参数3**：字符串  写入告警内容的文件路径
 
-(4)配置方式：rdb.yml -> sender -> mail(way:shell)
+- **配置方式**：rdb.yml -> sender -> mail(way:shell)
 
-(5)Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_mail
+- **Shell脚本名称与路径**：n9e-rdb二进制同级下的script目录下send_mail
 
 
 # 三、短信
 ## 1. API
-(1)方法： post
+- **方法**： post
 
-(2)header: application/json
+- **header**: application/json
 
-(3)body: body数据
+- **body**: body数据
 
-(4)配置方式：rdb.yml -> sender -> sms(way:api;api:http://xxxx:8892/sms)
+- **配置方式**：rdb.yml -> sender -> sms(way:api;api:http://xxxx:8892/sms)
 
-## 2. Shell方式
-(1)参数1：字符串  告警接受人，多个逗号隔开
+## 2. Shell
+- **参数1**：字符串  告警接受人，多个逗号隔开
 
-(2)参数2：字符串  告警内容
+- **参数2**：字符串  告警内容
 
-(3)配置方式：rdb.yml -> sender -> sms(way:shell)
+- **配置方式**：rdb.yml -> sender -> sms(way:shell)
 
-(4)Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_sms
+- **Shell脚本名称与路径**：n9e-rdb二进制同级下的script目录下send_sms
 
 # 四、电话告警
 ## 1. API
-(1)方法： post
+- **方法**： post
 
-(2)header: application/json
+- **header**: application/json
 
-(3)body: body数据
+- **body**: body数据
 
-(4)配置方式：rdb.yml -> sender -> voice(way:api;api:http://xxxx:8893/voice)
+- **配置方式：rdb.yml -> sender -> voice(way:api;api:http://xxxx:8893/voice)
 
-## 2. Shell方式
-(1)参数1：字符串  告警接受人，多个逗号隔开
+## 2. Shell
+- **参数1**：字符串  告警接受人，多个逗号隔开
 
-(2)参数2：字符串  告警内容
+- **参数2**：字符串  告警内容
 
-(3)配置方式：rdb.yml -> sender -> voice(way:shell)
+- **配置方式**：rdb.yml -> sender -> voice(way:shell)
 
-(4)Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_voice
+- **Shell脚本名称与路径**：n9e-rdb二进制同级下的script目录下send_voice
