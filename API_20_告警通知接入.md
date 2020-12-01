@@ -3,15 +3,58 @@
 - 1、实现api接口，配置到rdb里，发送告警时rdb会自动调用api接口
 - 2、编写发送脚本，放到指定位置，按照规定的命名方式命名，rdb会在发送告警时自动调用相应脚本
 
-# api方式
+# 一、IM
+## 1. API方式
+方法： post
+header: application/json
+body: body数据
+配置方式：rdb.yml -> sender -> im(way:api;api:http://xxxx:8890/im)
 
-## rdb配置
+## 2. Shell方式
+参数1：字符串  告警接受人，多个逗号隔开
+参数2：字符串  告警内容
+配置方式：rdb.yml -> sender -> im(way:shell)
+Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_im
 
-## api规范
+
+# 二、MAIL
+
+## 1. API
+方法： post
+header: application/json
+body: body数据
+配置方式：rdb.yml -> sender -> mail(way:api;api:http://xxxx:8891/mail)
+
+## 2. Shell方式
+参数1：字符串  告警接受人，多个逗号隔开
+参数2：字符串  告警标题
+参数3：字符串  写入告警内容的文件路径
+配置方式：rdb.yml -> sender -> mail(way:shell)
+Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_mail
 
 
-# 脚本方式
+# 三、短信
+## 1. API
+方法： post
+header: application/json
+body: body数据
+配置方式：rdb.yml -> sender -> sms(way:api;api:http://xxxx:8892/sms)
 
-## rdb配置
+## 2. Shell方式
+参数1：字符串  告警接受人，多个逗号隔开
+参数2：字符串  告警内容
+配置方式：rdb.yml -> sender -> sms(way:shell)
+Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_sms
 
-## 脚本规范
+# 四、电话告警
+## 1. API
+方法： post
+header: application/json
+body: body数据
+配置方式：rdb.yml -> sender -> voice(way:api;api:http://xxxx:8893/voice)
+
+## 2. Shell方式
+参数1：字符串  告警接受人，多个逗号隔开
+参数2：字符串  告警内容
+配置方式：rdb.yml -> sender -> voice(way:shell)
+Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_voice
