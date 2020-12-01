@@ -15,49 +15,71 @@
 
 ## 2. Shell方式
 (1)参数1：字符串  告警接受人，多个逗号隔开
+
 (2)参数2：字符串  告警内容
+
 (3)配置方式：rdb.yml -> sender -> im(way:shell)
-###Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_im
+
+(4)Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_im
 
 
 # 二、MAIL
 
 ## 1. API
-###方法： post
-###header: application/json
-###body: body数据
-###配置方式：rdb.yml -> sender -> mail(way:api;api:http://xxxx:8891/mail)
+(1)方法： post
+
+(2)header: application/json
+
+(3)body: body数据
+
+(4)配置方式：rdb.yml -> sender -> mail(way:api;api:http://xxxx:8891/mail)
 
 ## 2. Shell方式
-###参数1：字符串  告警接受人，多个逗号隔开
-###参数2：字符串  告警标题
-###参数3：字符串  写入告警内容的文件路径
-###配置方式：rdb.yml -> sender -> mail(way:shell)
-###Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_mail
+(1)参数1：字符串  告警接受人，多个逗号隔开
+
+(2)参数2：字符串  告警标题
+
+(3)参数3：字符串  写入告警内容的文件路径
+
+(4)配置方式：rdb.yml -> sender -> mail(way:shell)
+
+(5)Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_mail
 
 
 # 三、短信
 ## 1. API
-###方法： post
-###header: application/json
-###body: body数据
-###配置方式：rdb.yml -> sender -> sms(way:api;api:http://xxxx:8892/sms)
+(1)方法： post
+
+(2)header: application/json
+
+(3)body: body数据
+
+(4)配置方式：rdb.yml -> sender -> sms(way:api;api:http://xxxx:8892/sms)
 
 ## 2. Shell方式
-###参数1：字符串  告警接受人，多个逗号隔开
-###参数2：字符串  告警内容
-###配置方式：rdb.yml -> sender -> sms(way:shell)
-###Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_sms
+(1)参数1：字符串  告警接受人，多个逗号隔开
+
+(2)参数2：字符串  告警内容
+
+(3)配置方式：rdb.yml -> sender -> sms(way:shell)
+
+(4)Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_sms
 
 # 四、电话告警
 ## 1. API
-###方法： post
-###header: application/json
-###body: body数据
-###配置方式：rdb.yml -> sender -> voice(way:api;api:http://xxxx:8893/voice)
+(1)方法： post
+
+(2)header: application/json
+
+(3)body: body数据
+
+(4)配置方式：rdb.yml -> sender -> voice(way:api;api:http://xxxx:8893/voice)
 
 ## 2. Shell方式
-###参数1：字符串  告警接受人，多个逗号隔开
-###参数2：字符串  告警内容
-###配置方式：rdb.yml -> sender -> voice(way:shell)
-###Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_voice
+(1)参数1：字符串  告警接受人，多个逗号隔开
+
+(2)参数2：字符串  告警内容
+
+(3)配置方式：rdb.yml -> sender -> voice(way:shell)
+
+(4)Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_voice
