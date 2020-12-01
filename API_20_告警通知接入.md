@@ -5,8 +5,10 @@
 
 # 一、IM
 ## 1. API方式
-###方法： post
-###header: application/json
+(1)方法： post
+
+(2)header: application/json
+
 ###body: body数据
 ###配置方式：rdb.yml -> sender -> im(way:api;api:http://xxxx:8890/im)
 
