@@ -5,56 +5,56 @@
 
 # 一、IM
 ## 1. API方式
-方法： post
-header: application/json
-body: body数据
-配置方式：rdb.yml -> sender -> im(way:api;api:http://xxxx:8890/im)
+###方法： post
+###header: application/json
+###body: body数据
+###配置方式：rdb.yml -> sender -> im(way:api;api:http://xxxx:8890/im)
 
 ## 2. Shell方式
-参数1：字符串  告警接受人，多个逗号隔开
-参数2：字符串  告警内容
-配置方式：rdb.yml -> sender -> im(way:shell)
-Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_im
+###参数1：字符串  告警接受人，多个逗号隔开
+###参数2：字符串  告警内容
+###配置方式：rdb.yml -> sender -> im(way:shell)
+###Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_im
 
 
 # 二、MAIL
 
 ## 1. API
-方法： post
-header: application/json
-body: body数据
-配置方式：rdb.yml -> sender -> mail(way:api;api:http://xxxx:8891/mail)
+###方法： post
+###header: application/json
+###body: body数据
+###配置方式：rdb.yml -> sender -> mail(way:api;api:http://xxxx:8891/mail)
 
 ## 2. Shell方式
-参数1：字符串  告警接受人，多个逗号隔开
-参数2：字符串  告警标题
-参数3：字符串  写入告警内容的文件路径
-配置方式：rdb.yml -> sender -> mail(way:shell)
-Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_mail
+###参数1：字符串  告警接受人，多个逗号隔开
+###参数2：字符串  告警标题
+###参数3：字符串  写入告警内容的文件路径
+###配置方式：rdb.yml -> sender -> mail(way:shell)
+###Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_mail
 
 
 # 三、短信
 ## 1. API
-方法： post
-header: application/json
-body: body数据
-配置方式：rdb.yml -> sender -> sms(way:api;api:http://xxxx:8892/sms)
+###方法： post
+###header: application/json
+###body: body数据
+###配置方式：rdb.yml -> sender -> sms(way:api;api:http://xxxx:8892/sms)
 
 ## 2. Shell方式
-参数1：字符串  告警接受人，多个逗号隔开
-参数2：字符串  告警内容
-配置方式：rdb.yml -> sender -> sms(way:shell)
-Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_sms
+###参数1：字符串  告警接受人，多个逗号隔开
+###参数2：字符串  告警内容
+###配置方式：rdb.yml -> sender -> sms(way:shell)
+###Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_sms
 
 # 四、电话告警
 ## 1. API
-方法： post
-header: application/json
-body: body数据
-配置方式：rdb.yml -> sender -> voice(way:api;api:http://xxxx:8893/voice)
+###方法： post
+###header: application/json
+###body: body数据
+###配置方式：rdb.yml -> sender -> voice(way:api;api:http://xxxx:8893/voice)
 
 ## 2. Shell方式
-参数1：字符串  告警接受人，多个逗号隔开
-参数2：字符串  告警内容
-配置方式：rdb.yml -> sender -> voice(way:shell)
-Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_voice
+###参数1：字符串  告警接受人，多个逗号隔开
+###参数2：字符串  告警内容
+###配置方式：rdb.yml -> sender -> voice(way:shell)
+###Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_voice
