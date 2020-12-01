@@ -84,7 +84,7 @@ body数据：
 
 - **body**: body数据
 
-- **配置方式：rdb.yml -> sender -> voice(way:api;api:http://xxxx:8893/voice)
+- **配置方式**：rdb.yml -> sender -> voice(way:api;api:http://xxxx:8893/voice)
 
 ## 2. Shell
 - **参数1**：字符串  告警接受人，多个逗号隔开
