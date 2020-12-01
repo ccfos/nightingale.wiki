@@ -3,6 +3,13 @@
 - 1、实现api接口，配置到rdb里，发送告警时rdb会自动调用api接口
 - 2、编写发送脚本，放到指定位置，按照规定的命名方式命名，rdb会在发送告警时自动调用相应脚本
 
+body数据：
+{
+	"tos": ["xx1","xx2"],
+	"subject": "test",
+	"content": "alert test xxxx"
+}
+
 # 一、IM
 ## 1. API方式
 (1)方法： post
