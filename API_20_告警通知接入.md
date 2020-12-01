@@ -9,13 +9,14 @@
 
 (2)header: application/json
 
-###body: body数据
-###配置方式：rdb.yml -> sender -> im(way:api;api:http://xxxx:8890/im)
+(3)body: body数据
+
+(4)配置方式：rdb.yml -> sender -> im(way:api;api:http://xxxx:8890/im)
 
 ## 2. Shell方式
-###参数1：字符串  告警接受人，多个逗号隔开
-###参数2：字符串  告警内容
-###配置方式：rdb.yml -> sender -> im(way:shell)
+(1)参数1：字符串  告警接受人，多个逗号隔开
+(2)参数2：字符串  告警内容
+(3)配置方式：rdb.yml -> sender -> im(way:shell)
 ###Shell脚本名称与路径：n9e-rdb二进制同级下的script目录下send_im
 
 
