@@ -76,7 +76,7 @@ body数据：
 
 - **Shell脚本名称与路径**：n9e-rdb二进制同级下的script目录下send_sms
 
-# 四、电话告警
+# 四、电话语音
 ## 1. API
 - **方法**： post
 
