@@ -1,0 +1,1 @@
+Q1: 用户资源中心，[资源挂载到不同叶子节点](https://s3-gz01.didistatic.com/n9e-pub/gif/bind_res.gif)
