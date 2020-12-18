@@ -23,3 +23,10 @@
     exclude: [] 
 ```
 
+**Q4：组件启动报错，比如`fail:  'addr:10.32.0.49' not ip`**
+
+etc目录下有个identity.yml，里边配置了一条shell获取ip，这个shell未必能兼容所有的机器环境，这个报错就是典型，说明这个shell打印的output多了一个`addr:`前缀，解决办法有两个，一个是修改这个identity.yml里的shell，用awk或cut切掉`addr:`；另一个是直接把ip写死指定在specify里
+
+
+
+
