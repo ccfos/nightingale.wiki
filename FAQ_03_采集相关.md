@@ -5,6 +5,7 @@ sys:
   # timeout in ms
   # interval in second
   ntpServers:
+    # 如果连不通aliyun，可以使用自己公司的ntp服务器
     - ntp.aliyun.com
   timeout: 5000
   interval: 30
