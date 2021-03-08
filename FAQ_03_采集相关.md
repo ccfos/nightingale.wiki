@@ -5,7 +5,7 @@ sys:
   # timeout in ms
   # interval in second
   ntpServers:
-    - ntpserver.addrs
+    - ntp.aliyun.com
   timeout: 5000
   interval: 30
   ifacePrefix:
