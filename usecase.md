@@ -1,3 +1,5 @@
+大家如果有写好的文章链接，可以直接自行编辑本页，附到下面
+
 - [Telegraf Windows版本的安装，保姆级教程](https://t.zsxq.com/AAqFQJY) - by SL
 - [Telegraf Linux版本的安装，保姆级教程](https://t.zsxq.com/ba2Faqb) - by SL
 - [弃用Prometheus，搭建单机版本的VictoriaMetrics](https://t.zsxq.com/rrr7Iau) - by SL
