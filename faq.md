@@ -118,6 +118,14 @@ apiKey = "datadog-api-key"
 
 注意：这样配置之后，表示n9e-server的所有请求都走basic auth认证，原来Telegraf通过openTSDB的接口吐数据的链路就走不通了
 
+另外，BasicAuth这个配置段可以加多个，每个一行，比如通过prometheus推数据给n9e-server想加个认证，username设置为admin，password设置为1234，则可以在BasicAuth中加一行：
+
+```toml
+[BasicAuth]
+apiKey = "datadog-api-key"
+admin = "1234"
+```
+
 # 017. 从低版本怎么向高版本升级？
 
 首先去github的 [releases](https://github.com/didi/nightingale/releases) 页面 找到自己的版本，然后挨个查看每个比你高的版本，看看各个版本的release log中写了要更新哪些内容，重点关注sql相关的，比如你的版本是5.1.0，当前版本是5.3.0，那你要看 ( 5.1.0, 5.3.0 ]之间的所有版本，从低到高挨个查看，把每个版本的release log中的sql都执行一遍（如果release log中没有提sql语句，说明这几个版本没有DB表结构变更，那更简单了），最后替换n9e二进制和etc下的内容到最新版本，如果你之前etc下有些特殊配置，记得要基于最新的配置文件再修改下
