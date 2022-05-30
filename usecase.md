@@ -12,3 +12,5 @@
 - [一文说透MySQL监控，使用Prometheus生态的Exporter](https://mp.weixin.qq.com/s/gyqXh1ZGnoOC6jg6xOp-IA)
 - [Vsphere-monitor数据上报夜莺V5监控](https://t.zsxq.com/feqF2JE)
 - [使用pg作为数据库替换MySQL](https://t.zsxq.com/MnE6IA2)
+- [Telegraf 配置文件，告警规则，看图大盘分享](https://t.zsxq.com/02eYfie6q) - 映客-郑富强
+- [telegraf采集Nacos](https://articles.zsxq.com/id_dm7ri6vrlbte.html) - 郭什么磊°
