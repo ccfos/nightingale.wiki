@@ -170,3 +170,9 @@ tagexclude = ["innodb_version"]
 但是另一个promql：system_load1 / system_n_cpus > 2 这个是平均每个CPU核心的负载，这个值是靠除法算出来的，这个promql生成的告警事件中就没有__name__这个标签，此时，我们可以手工加一个附加标签来定义其指标名：__name__=system_load1_per_cpu 这样生成的告警事件信息就更丰富了。
 
 另外，我们也可以在附加标签中附上一些所属服务、团队、地域类的信息，后面就可以基于这些信息做事件聚合、屏蔽、订阅等
+
+### 020. 夜莺可否对接Grafana？
+
+夜莺无需对接 Grafana，夜莺会把监控数据转存到后端时序库，比如 Prometheus、VictoriaMetrics、M3DB 等，把这些时序库配置为 Grafana 的数据源即可。
+
+
