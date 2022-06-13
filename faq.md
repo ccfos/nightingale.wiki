@@ -4,15 +4,15 @@
 
 - 查看模块报错日志，这是最重要的手段；搜索github issue、baidu、google，这是技术人员必须要会的工具
 - 校准机器时间，监控系统对时间一致性要求高，否则容易出现各种古怪问题，浏览器所在的机器、n9e-server所在的机器、tsdb所在的机器，时间要校准一致
-- 通读官方文档：[[n9e.github.io](https://n9e.github.io/)](https://n9e.github.io/)，通读文档，大部分问题都可以解决掉
-- 夜莺视频教程：B站和公众号都放了入门级的视频教程，2个小时即可看完，[[链接](https://space.bilibili.com/442531657/channel/seriesdetail?sid=571645)](https://space.bilibili.com/442531657/channel/seriesdetail?sid=571645)
-- 上面的途径还是解决不了，可能是因为你的Linux进阶知识掌握的不好，作者录制了一套课程，可以学习一下[[Linux进阶知识](https://edu.51cto.com/course/31049.html)](https://edu.51cto.com/course/31049.html)
-- 终极杀器，与我司开展商务合作（我们做了一家公司：[[快猫星云](https://flashcat.cloud/)](https://flashcat.cloud/)），采购技术支持服务，作者7*24在线支持，传授业界最佳实践，花半个人力的钱，让大厂高P为你手把手讲解，提升自己和团队的能力，节省时间，贵司就可以有更多时间做更高级的事情，合作双赢感谢支持
+- 通读官方文档：[n9e.github.io](https://n9e.github.io/)，通读文档，大部分问题都可以解决掉
+- 夜莺视频教程：B站和公众号都放了入门级的视频教程，2个小时即可看完，[链接](https://space.bilibili.com/442531657/channel/seriesdetail?sid=571645)
+- 上面的途径还是解决不了，可能是因为你的Linux进阶知识掌握的不好，作者录制了一套课程，可以学习一下[Linux进阶知识](https://edu.51cto.com/course/31049.html)
+- 终极杀器，与我司开展商务合作（我们做了一家公司：[快猫星云](https://flashcat.cloud/)），采购技术支持服务，作者7*24在线支持，传授业界最佳实践，花半个人力的钱，让大厂高P为你手把手讲解，提升自己和团队的能力，节省时间，贵司就可以有更多时间做更高级的事情，合作双赢感谢支持
 
 
 ## 001. 多集群部署的时候MySQL、Redis分别部署几个？
 
-公众号有个视频讲解了 [[如何接入多个时序存储](https://mp.weixin.qq.com/s/ThFjha8ocjdz3sqI1Pjwjg)](https://mp.weixin.qq.com/s/ThFjha8ocjdz3sqI1Pjwjg)， 请先查看。MySQL是只需要一个，不管部署多少个n9e-webapi多少个n9e-server。redis也可以只用一个，所有的n9e-webapi和n9e-server共享，但是，如果部署多套n9e-server（一套n9e-server可能是多个n9e-server实例组成一个集群）分布在不同的地域，网络链路可能不太好，此时是建议一套n9e-server对应一个redis，n9e-webapi自己用一个redis
+公众号有个视频讲解了 [如何接入多个时序存储](https://mp.weixin.qq.com/s/ThFjha8ocjdz3sqI1Pjwjg)， 请先查看。MySQL是只需要一个，不管部署多少个n9e-webapi多少个n9e-server。redis也可以只用一个，所有的n9e-webapi和n9e-server共享，但是，如果部署多套n9e-server（一套n9e-server可能是多个n9e-server实例组成一个集群）分布在不同的地域，网络链路可能不太好，此时是建议一套n9e-server对应一个redis，n9e-webapi自己用一个redis
 
 ## 002. 架构中可以完全不用Prometheus吗？
 
@@ -140,7 +140,7 @@ admin = "1234"
 
 ## 017. 从低版本怎么向高版本升级？
 
-首先去github的 [[releases](https://github.com/didi/nightingale/releases)](https://github.com/didi/nightingale/releases) 页面 找到自己的版本，然后挨个查看每个比你高的版本，看看各个版本的release log中写了要更新哪些内容，重点关注sql相关的，比如你的版本是5.1.0，当前版本是5.3.0，那你要看 ( 5.1.0, 5.3.0 ]之间的所有版本，从低到高挨个查看，把每个版本的release log中的sql都执行一遍（如果release log中没有提sql语句，说明这几个版本没有DB表结构变更，那更简单了），最后替换n9e二进制和etc下的内容到最新版本，如果你之前etc下有些特殊配置，记得要基于最新的配置文件再修改下
+首先去github的 [releases](https://github.com/didi/nightingale/releases) 页面 找到自己的版本，然后挨个查看每个比你高的版本，看看各个版本的release log中写了要更新哪些内容，重点关注sql相关的，比如你的版本是5.1.0，当前版本是5.3.0，那你要看 ( 5.1.0, 5.3.0 ]之间的所有版本，从低到高挨个查看，把每个版本的release log中的sql都执行一遍（如果release log中没有提sql语句，说明这几个版本没有DB表结构变更，那更简单了），最后替换n9e二进制和etc下的内容到最新版本，如果你之前etc下有些特殊配置，记得要基于最新的配置文件再修改下
 
 ## 018. telegraf的基本配置和中间件采集的配置都放到一个telegraf.conf中不好管理怎么办？
 
@@ -179,7 +179,7 @@ tagexclude = ["innodb_version"]
 
 告警事件的格式，由 `etc/template` 下面的模板来定义，这些模板遵从 Go 的 template 语法，如果想更改事件内容，就修改这些模板即可。
 
-模板中可以引用哪些变量？可以从这个 [[struct](https://github.com/ccfos/nightingale/blob/main/src/models/alert_cur_event.go#L13)](https://github.com/ccfos/nightingale/blob/main/src/models/alert_cur_event.go#L13) 中找到答案。
+模板中可以引用哪些变量？可以从这个 [struct](https://github.com/ccfos/nightingale/blob/main/src/models/alert_cur_event.go#L13) 中找到答案。
 
 - 方法1：标签不展示整个 TagsJSON，而是从 TagsMap 中拿具体的个别标签
 - 方法2：告警规则的规则备注可以自定义（v5.8.0+），类似 prometheus 那样写，比如：`监控指标：{{$labels.__name__}} 所属业务组：{{$labels.busigroup}}` 然后修改告警模板，告警模板支持go template语法，可以在tpl中做个判断，如果规则备注不为空，就展示规则备注，不展示标签了，如果规则备注为空，就展示 TagsJSON
