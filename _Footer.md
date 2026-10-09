@@ -1,4 +1,4 @@
-_我们希望和社区同仁一起，把监控这个事，干到极致！__
+_We hope to work with the community to take monitoring to the extreme!_
 
-文档请看:
+Documentation:
 https://flashcat.cloud/docs

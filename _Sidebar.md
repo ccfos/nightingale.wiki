@@ -1,1 +1,1 @@
-加交流群，请先加微信：borgmon 备注：夜莺加群
+To join the community chat group, add WeChat: borgmon with the note "Nightingale group".

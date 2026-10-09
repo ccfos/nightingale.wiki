@@ -1,118 +1,118 @@
-# 写在前面
+# Before You Start
 
-夜莺遇到问题，有如下途径获取答案：
+When you run into a problem with Nightingale, here are the ways to find an answer:
 
-- 查看模块报错日志，这是最重要的手段；搜索github issue、baidu、google，这是技术人员必须要会的工具
-- 校准机器时间，监控系统对时间一致性要求高，否则容易出现各种古怪问题，浏览器所在的机器、n9e-server所在的机器、tsdb所在的机器，时间要校准一致
-- 通读官方文档：[n9e.github.io](https://n9e.github.io/)，通读文档，大部分问题都可以解决掉
-- 夜莺视频教程：B站和公众号都放了入门级的视频教程，2个小时即可看完，[链接](https://space.bilibili.com/442531657/channel/seriesdetail?sid=571645)
-- 上面的途径还是解决不了，可能是因为你的Linux进阶知识掌握的不好，作者录制了一套课程，可以学习一下[Linux进阶知识](https://edu.51cto.com/course/31049.html)
-- 终极杀器，与我司开展商务合作（我们做了一家公司：[快猫星云](https://flashcat.cloud/)），采购技术支持服务，作者7*24在线支持，传授业界最佳实践，花半个人力的钱，让大厂高P为你手把手讲解，提升自己和团队的能力，节省时间，贵司就可以有更多时间做更高级的事情，合作双赢感谢支持
+- Check the module's error logs — this is the most important tool. Searching GitHub issues, Baidu and Google are skills every engineer should have.
+- Synchronize machine clocks. A monitoring system depends heavily on consistent time, otherwise all sorts of strange problems appear. The machine running the browser, the machine running n9e-server and the machine running the TSDB must all have their clocks in sync.
+- Read through the official documentation: [n9e.github.io](https://n9e.github.io/). Most problems can be solved by reading the docs.
+- Nightingale video tutorials: introductory videos are available on Bilibili and our WeChat official account; they take about 2 hours to watch. [Link](https://space.bilibili.com/442531657/channel/seriesdetail?sid=571645)
+- If the above still doesn't solve your problem, it may be because your advanced Linux knowledge needs work. The author recorded a course you can take: [Advanced Linux](https://edu.51cto.com/course/31049.html)
+- The ultimate weapon: engage in a commercial partnership with us (we started a company: [Flashcat](https://flashcat.cloud/)) and purchase technical support. The author provides 24/7 support and shares industry best practices. For the cost of half an engineer, you get senior big-tech experts walking you through things hands-on, improving you and your team and saving you time, so your company can spend more time on higher-value work. A win-win — thank you for your support.
 
 
-## 001. 多集群部署的时候MySQL、Redis分别部署几个？
+## 001. In a multi-cluster deployment, how many MySQL and Redis instances do I need?
 
-公众号有个视频讲解了 [如何接入多个时序存储](https://mp.weixin.qq.com/s/ThFjha8ocjdz3sqI1Pjwjg)， 请先查看。MySQL是只需要一个，不管部署多少个n9e-webapi多少个n9e-server。redis也可以只用一个，所有的n9e-webapi和n9e-server共享，但是，如果部署多套n9e-server（一套n9e-server可能是多个n9e-server实例组成一个集群）分布在不同的地域，网络链路可能不太好，此时是建议一套n9e-server对应一个redis，n9e-webapi自己用一个redis
+There is a video on our WeChat official account explaining [how to connect multiple time series databases](https://mp.weixin.qq.com/s/ThFjha8ocjdz3sqI1Pjwjg); please watch it first. You only need one MySQL, no matter how many n9e-webapi and n9e-server instances you deploy. Redis can also be a single instance shared by all n9e-webapi and n9e-server instances. However, if you deploy multiple sets of n9e-server (a set may consist of multiple n9e-server instances forming a cluster) spread across different regions where the network links may be poor, it is recommended that each n9e-server set has its own Redis, and n9e-webapi uses its own Redis.
 
-## 002. 架构中可以完全不用Prometheus吗？
+## 002. Can I run the architecture without Prometheus at all?
 
-原理上是可以的，Prometheus在夜莺的架构中，是作为时序库使用，除了Prometheus，也可以使用VictoriaMetrics、M3DB等，因为这些时序库都实现了Prometheus的Querier接口，而夜莺依赖这些接口拉取监控数据和做告警判断。
+In principle, yes. In Nightingale's architecture, Prometheus serves as the time series database. Besides Prometheus, you can also use VictoriaMetrics, M3DB, etc., because these databases all implement the Prometheus Querier interface, which Nightingale relies on to fetch monitoring data and evaluate alerts.
 
-## 003. 机器只能归属一个业务组吗？
+## 003. Can a machine belong to only one business group?
 
-是的。
+Yes.
 
-用户可能会继续追问：一台机器可能有混部的情况，同时部署多个服务，那如何来描述这种现实（毕竟，软件就是对现实的建模）呢？其实，这种关联信息在监控中是使用标签来反映的。比如某个监控数据带有这几个标签：host=cs-node001.hna service=n9e-server method=get api=/ping statuscode=200 表示：这个监控数据是n9e-server这个服务的，来自cs-node001.hna这个机器，这条监控数据描述的是/ping接口，/ping接口是个get接口，statuscode是200，这个信息非常丰富，里边既有服务名称，又有机器信息，通过这种方式我们就知道服务和机器的关联关系。
+You might follow up: a machine may host multiple services at the same time, so how do we describe that reality (after all, software is a model of reality)? In monitoring, this kind of association is expressed through labels. For example, a piece of monitoring data with the labels `host=cs-node001.hna service=n9e-server method=get api=/ping statuscode=200` means: this data belongs to the n9e-server service, comes from the machine cs-node001.hna, and describes the /ping endpoint, which is a GET endpoint returning status code 200. That's very rich information — it includes both the service name and the machine — and it tells us how services and machines are related.
 
-大家不要把CMDB中的机器分组需求放到夜莺中来维护，这是职责上的错配。
+Please don't bring CMDB-style machine grouping requirements into Nightingale; that's a mismatch of responsibilities.
 
-那为何还要提供业务组这个概念？岂不是多余了？业务组更多的是想处理权限的问题，比如我们的告警规则、屏蔽规则、订阅规则、监控大盘、自愈脚本等，只能由我们自己管理，不能被无关人员修改了或删除了。把这些规则类信息放到某个业务组中，只有这个业务组的管理员有权限管理，其他人就没有权限乱搞了。
+So why provide the concept of business groups at all? Isn't it redundant? Business groups are mainly about permissions. Alert rules, mute rules, subscription rules, dashboards, self-healing scripts and so on should only be managed by their owners and must not be modified or deleted by unrelated people. Put these rules into a business group, and only that group's admins can manage them; nobody else can mess with them.
 
-那机器为何要归属业务组？其实也是从权限上考虑的，自愈脚本是归属业务组的，脚本的执行需要有权限控制，不能随便去机器上运行，现在的控制逻辑是脚本只能在自己的业务组下辖的机器上运行。
+Then why do machines belong to business groups? Also for permissions. Self-healing scripts belong to a business group, and script execution needs access control — scripts can't just run on any machine. The current rule is that a script can only run on machines under its own business group.
 
-综上，坦白讲，我没有想到什么场景是必须让机器（即系统中的监控对象）归属到多个业务组的。关键原因是监控数据上报的时候就是自描述的，已经包含了各类信息了，不需要通过外挂的方式重新归类监控数据，而机器的分组，虽然有需求，但那是CMDB的需求，也不是监控要处理的。
+To be honest, I can't think of any scenario where a machine (i.e., a monitored target in the system) must belong to multiple business groups. The key reason is that monitoring data is self-describing when reported — it already carries all kinds of information — so there is no need to re-classify it externally. Machine grouping is a real need, but it's a CMDB need, not something monitoring should handle.
 
-更新：另外，机器（即系统中的监控对象）可以打标签，可以通过标签体现一定的分类信息，比如region=bj env=prod表示bj区的生产环境的机器。标签是K=V的格式，K可以体现维度信息，大部分归类需求都可以通过标签来解决，唯独比较麻烦的是，在同一个维度有多个值的情况，比如K=V1 K=V2这种情况，这种情况目前不支持，因为标签信息会被附到监控对象的时序数据上，时序数据的标签是map结构，所以K=V1 K=V2这种K相同的情况会产生覆盖，故而页面上监控对象打标签的时候压根就不允许这种标签。
+Update: in addition, machines (monitored targets) can be tagged, and tags can express some classification, e.g. `region=bj env=prod` means a production machine in the bj region. Tags use the K=V format, where K expresses a dimension; most classification needs can be met with tags. The only tricky case is multiple values for the same dimension, e.g. `K=V1 K=V2`. This is not supported, because target tags are attached to the target's time series data, whose labels are a map, so `K=V1 K=V2` with the same K would overwrite each other. Therefore the UI doesn't allow such tags on monitored targets at all.
 
-## 004. 为何我的target_up指标一会是0一会是1，导致一会有告警一会又恢复了
+## 004. Why does my target_up metric flip between 0 and 1, causing alerts to fire and recover repeatedly?
 
-这个很可能是因为调整了客户端采集上报频率导致的，默认Telegraf上报频率是10s，不会有这个问题，n9e-server每15s生成一次target_up的值，标识机器是否在正常上报数据，如果发现机器有指标在上报，target_up就置为1，否则就是0，如果把客户端采集上报频率调大，比如改成60s，那n9e-server在某些周期检查的时候，确实就发现客户端没有上报数据，毕竟上报频率太大了。此时可以调整server.conf的配置，把检测客户端是否存活的周期也放大一些，比如调整为60秒：
+This is most likely because you changed the agent's collection/reporting interval. Telegraf reports every 10s by default, which doesn't cause this problem. n9e-server generates a target_up value every 15s to indicate whether a machine is reporting data normally: if it sees metrics being reported from the machine, target_up is set to 1, otherwise 0. If you increase the agent's reporting interval, e.g. to 60s, then during some check cycles n9e-server really won't see any data from the agent, since the reporting interval is too long. In that case, adjust server.conf to lengthen the liveness check interval as well, e.g. to 60 seconds:
 
 ```toml
 [NoData]
 Metric = "target_up"
-# unit: second 如果看图时不希望折线图一会是0一会是1，可以把这个值调大，比如130
+# unit: second. If you don't want the line chart to flip between 0 and 1, increase this value, e.g. to 130
 Interval = 60
 ```
 
-告警规则也可以针对这种情况做一些调整，比如改成：
+You can also adjust the alert rule for this situation, for example:
 
 ```
-# 告警规则的持续时长设置为0，该PromQL表示130s内一直都没有监控数据上报，故而要报警。
+# Set the alert rule's duration to 0. This PromQL means no monitoring data has been reported for 130s, so an alert should fire.
 max_over_time(target_up[130s]) == 0
 ```
 
-target_up指标是0，还有可能的原因是客户端夯住了，可以重启一下客户端试试，或者是客户端所在机器当前压力过大，影响了客户端到服务端的网络通信。
+Another possible reason for target_up being 0 is that the agent is hung — try restarting it — or the agent's machine is under heavy load, affecting network communication between the agent and the server.
 
-## 005. 夜莺用的redis支持cluster版本或者sentinel版本吗？
+## 005. Does the Redis used by Nightingale support cluster or sentinel mode?
 
-不支持，就是用的单机版，改造成cluster版本或者sentinel应该也没啥太大问题，一般公有云会提供高可用的redis，一主一从那种，足够用了，自己搭建也可以，机器挂掉的概率其实很小，满足sla问题不大的
+No, it uses standalone Redis. Adapting it to cluster or sentinel mode shouldn't be a big deal. Public clouds generally offer highly available Redis (primary/replica), which is good enough, and you can also build your own. The probability of a machine failure is actually small, so meeting your SLA shouldn't be a problem.
 
-更新：5.9.0版本开始，支持了cluster和sentinel版本
+Update: cluster and sentinel modes are supported starting from version 5.9.0.
 
-## 006. Telegraf上报的主机标识默认用的机器名，可以让它自动上报IP作为本机标识吗？
+## 006. Telegraf reports the hostname as the host identifier by default. Can it automatically report the IP instead?
 
-可以让它上报IP作为唯一标识，但是要想自动获取IP，做不到。个人建议是使用一些批量执行工具，比如ansible之类的，批量部署Telegraf，部署脚本里自动获取目标机器的IP，然后填充到telegraf.conf中。
+You can make it report the IP as the unique identifier, but it can't obtain the IP automatically. My suggestion is to use a batch execution tool such as Ansible to deploy Telegraf in bulk, with the deployment script fetching the target machine's IP and filling it into telegraf.conf.
 
-## 007. 触发告警和触发恢复的逻辑是什么？
+## 007. What is the logic for triggering alerts and recoveries?
 
-告警规则里有3个配置非常关键，promql、执行频率、持续时长，意思就是按照执行频率，每隔一段时间执行promql查询（即时查询，即调用Prometheus协议的`/api/v1/query`接口），如果查到数据就认为触发了阈值，触发了阈值是否会产生告警事件，不一定，还要看持续时长，如果持续时长为0，就相当于不用等待，触发了阈值就立马生成事件，如果持续时长大于0，那就要等待，要保证持续时长这段时间内，每次执行promql的查询都触发阈值，才认为应该生成事件。持续时长就相当于prometheus.yml中的alert rule中的for。
+Three settings in an alert rule are critical: the PromQL, the evaluation interval and the duration. At each evaluation interval, the PromQL is executed (as an instant query, i.e. calling the Prometheus `/api/v1/query` API). If data is returned, the threshold is considered triggered. Whether a triggered threshold produces an alert event depends on the duration. If the duration is 0, there's no waiting — an event is generated as soon as the threshold is triggered. If the duration is greater than 0, every PromQL query within that duration must trigger the threshold before an event is generated. The duration is equivalent to `for` in an alert rule in prometheus.yml.
 
-比如promql为 `cpu_usage_idle{cpu="cpu-total"} < 20`，执行频率是10s，持续时长是60s，就表示在60s内每10s执行一次promql查询，看promql查询是否返回内容，如果6次都返回了，说明应该生成告警事件。
+For example, with the PromQL `cpu_usage_idle{cpu="cpu-total"} < 20`, an evaluation interval of 10s and a duration of 60s, the PromQL is executed every 10s over 60s; if all 6 queries return data, an alert event is generated.
 
-恢复的逻辑：比如已经产生了告警事件，然后再次拿着promql去查询，发现没有返回内容，那就说明当前的监控数据已经不符合promql中指定的阈值条件了，就表示恢复了。当然， 如果数据丢点了，promql自然也查不到，这种情况也是会报恢复，因为夜莺确实无法区分到底是因为丢点了，还是因为没有满足阈值而导致没有返回内容。那你可能会问，把promql解析一下，去掉promql中的操作符和阈值，只拿着前面部分去查询，不就能区分到底是没数据还是因为没有满足阈值了吗？其实很难，上面举例的promql是一种简单情况，复杂的promql非常复杂，没法这么轻易的拿掉操作符和阈值。
+Recovery logic: once an alert event exists, the PromQL is queried again; if nothing is returned, the current data no longer satisfies the threshold condition in the PromQL, which means it has recovered. Of course, if data points are missing, the PromQL won't return anything either, and this will also be reported as a recovery, because Nightingale really can't tell whether nothing was returned due to missing data or due to the threshold not being met. You might ask: why not parse the PromQL, strip the operator and threshold, and query just the left-hand part to distinguish "no data" from "threshold not met"? That's actually very hard. The example above is a simple case; complex PromQL can be very complex, and the operator and threshold can't be removed that easily.
 
-## 008. 如何监控机器的CPU、内存、磁盘、IO、网络、进程？
+## 008. How do I monitor a machine's CPU, memory, disk, IO, network and processes?
 
-这个问题，文档里有答案，Telegraf章节，有个调研笔记的链接，调研笔记中描述的很清楚了，除了机器层面的这些监控项，还有讲如何做PING监控，TCP探测等
+The docs have the answer. In the Telegraf chapter there's a link to research notes that explain it clearly. Besides these machine-level metrics, they also cover how to do PING monitoring, TCP probing, etc.
 
-## 009. 夜莺可以接入到Grafana来展示吗？
+## 009. Can Nightingale be connected to Grafana for visualization?
 
-可以。但不是把夜莺作为DataSource，因为实在是没必要。夜莺后端可以接入多个时序库：Prometheus、M3DB、VictoriaMetrics等，这些时序库都可以直接作为Grafana的DataSource，所以，只要监控数据进了这些时序库了，Grafana就可以直接展示了
+Yes, but not by using Nightingale as a data source, because that's really unnecessary. Nightingale's backend can connect to multiple time series databases: Prometheus, M3DB, VictoriaMetrics, etc. All of these can be used directly as Grafana data sources, so as long as the monitoring data is in these databases, Grafana can display it directly.
 
-## 010. 夜莺可以配置InfluxDB的QL做告警规则吗？
+## 010. Can I use InfluxDB QL in Nightingale alert rules?
 
-不支持，当前只支持配置promql，夜莺接入时序库，有两个层面的接入，一是通过remote write，把夜莺收到的数据转发给时序库，所有支持remote write 接口的存储都可以通过这种方式接入夜莺，接收夜莺转发过来的数据；二是时序库如果开放兼容Prometheus的Querier接口，那夜莺还可以读取时序库的数据做告警判断，即Prometheus、M3DB、VictoriaMetrics、Thanos等这些存储，都完全兼容Prometheus的Querier接口，则夜莺可以配置告警规则，从这些存储中读取监控数据做告警判断。而OpenTSDB、InfluxDB等，因为不支持Prometheus的Querier接口，所以夜莺的告警规则，没法读取这些存储的数据做判断，这些存储只能作为remote write的写入端。
+No. Currently only PromQL is supported. Nightingale integrates with time series databases on two levels. First, via remote write: Nightingale forwards the data it receives to the database, so any storage that supports the remote write interface can be connected this way to receive data forwarded by Nightingale. Second, if the database exposes a Prometheus-compatible Querier interface, Nightingale can also read data from it for alert evaluation. Prometheus, M3DB, VictoriaMetrics, Thanos, etc. are fully compatible with the Prometheus Querier interface, so Nightingale can configure alert rules that read monitoring data from them. OpenTSDB, InfluxDB, etc. don't support the Prometheus Querier interface, so Nightingale alert rules can't read data from them; these can only serve as remote write targets.
 
-## 011. 从哪里获取微信机器人token？
+## 011. Where do I get the WeChat robot token?
 
-首先，是企业微信，不是微信，在企业微信里建个群，点开群管理，添加机器人，完事查看这个机器人的信息，即可看到webhook地址，webhook地址中包含一个key的参数，key=后面就是token。拿着这个token，去夜莺里创建一个用户，比如就叫xx企微机器人，给这个用户设置一下Wecom Robot Token，配置为刚才从webhook中获取的token，后面把这个人加入告警接收组，相关的告警就会发给企业微信的这个群组。
+First of all, it's WeCom (WeChat Work), not WeChat. Create a group in WeCom, open group management, add a robot, then view the robot's details to see its webhook URL. The webhook URL contains a `key` parameter; the value after `key=` is the token. With this token, create a user in Nightingale, e.g. named "xx WeCom robot", and set the user's Wecom Robot Token to the token obtained from the webhook. Then add this user to an alert receiving team, and related alerts will be sent to that WeCom group.
 
-## 012. 监控对象列表中如何添加监控对象？看到监控对象列表和对象视角都是空的
+## 012. How do I add monitored targets to the target list? Both the target list and the target view are empty.
 
-公众号的视频教程要整体看一遍，就理解整个设计了。简而言之，监控数据需要上报给n9e-server，然后由n9e-server转发给时序库，即监控数据要流经n9e-server，n9e-server才有可能从监控数据中提取ident标签的值，n9e-server会把ident标签的值作为监控对象注册到数据库中，才能在列表中看到。如果监控数据的整个传输过程没有流经n9e-server，或监控数据中没有ident标签，也就没法提取到了。
+Watch the full video tutorial on our WeChat official account to understand the overall design. In short, monitoring data needs to be reported to n9e-server, which then forwards it to the time series database. Only when the data flows through n9e-server can n9e-server extract the value of the `ident` label from it; n9e-server registers the `ident` value as a monitored target in the database, and then it shows up in the list. If the data doesn't flow through n9e-server at all, or the data has no `ident` label, it can't be extracted.
 
-夜莺可以支持Telegraf作为客户端采集器，也可以支持grafana-agent作为采集器，这俩采集器实际都没法上报ident标签，但是Telegraf会上报host标签，grafana-agent会上报agent_hostname标签，这俩标签会被自动转换为ident字段。
+Nightingale supports Telegraf as well as grafana-agent as collectors. Neither of them actually reports an `ident` label, but Telegraf reports a `host` label and grafana-agent reports an `agent_hostname` label, and these are automatically converted to the `ident` field.
 
-当然，即使没有注册到对象视角中，其实也不耽误，没啥大不了的，只是未来看监控图表的时候，没法使用对象视角看图罢了。后面夜莺也会持续优化，增加自定义视图，到时候对象视角的看图可能就可有可无了。
+Of course, even if targets aren't registered in the target view, it doesn't really matter — you just won't be able to browse charts from the target view perspective. Nightingale will keep improving and add custom views, at which point the target view may become optional.
 
-## 013. v5版本如何通过api接口上报数据的时候顺便带上alias字段？
+## 013. In v5, how can I include the alias field when reporting data via the API?
 
-v5目前支持的上报接口是opentsdb的协议、remote write协议、datadog的协议，都不支持alias字段，而数据库中也干掉了这个字段，所以，v5没法通过api上报这个字段了，不过v5有备注字段，和自定义标签字段，可以考虑用这俩字段放置别名，这需要直接操作DB，或者通过API修改监控对象，总之，无法通过上报数据的接口来搞定
+The reporting interfaces currently supported by v5 are the OpenTSDB protocol, the remote write protocol and the Datadog protocol, none of which support an alias field, and the field has also been removed from the database. So in v5 you can't report this field via the API. However, v5 has a note field and a custom tags field, which you could use to store an alias. This requires operating on the DB directly or modifying the monitored target via the API — in any case, it can't be done through the data reporting interfaces.
 
-## 014. v5邮件告警的服务器配置（smtp）在哪里？
+## 014. Where is the mail server (SMTP) configuration for alerts in v5?
 
-v5.4（含）之后的版本，在server.conf中，v5.4之前的版本，在etc/script/notify.py中，脚本的前面几行，很容易找到
+For v5.4 and later, it's in server.conf. For versions before v5.4, it's in the first few lines of etc/script/notify.py, which are easy to find.
 
-## 015. 我在A业务组配置的告警规则，为何收到了B业务组的机器的告警？
+## 015. Why did an alert rule configured in business group A send alerts for machines in business group B?
 
-告警规则的逻辑可以查看009号问题，每次就是用promql查询时序库，而时序库里是没有业务组的信息的，所以promql就生效到了全量的监控对象上了。推荐做法：a业务组的机器，统一打上bg=a的标签，b业务组的机器统一打上bg=b的标签，配置告警规则的时候，要带上这个标签做筛选，比如 `cpu_usage_idle{bg="a"}<15` 就表示只有bg=a这个标签的机器生效，即只有a业务组的机器生效。
+See question 007 for the alert rule logic. Each evaluation simply queries the time series database with PromQL, and the database has no business group information, so the PromQL applies to all monitored targets. Recommended approach: tag all machines in group A with `bg=a` and all machines in group B with `bg=b`, and include this label as a filter when configuring alert rules. For example, `cpu_usage_idle{bg="a"}<15` only applies to machines with the label `bg=a`, i.e. only to machines in business group A.
 
-近期夜莺新版本支持在告警规则配置的时候指定只在本业务组生效，一定程度上解决了这个问题，后续也会支持把业务组直接作为标签附到时序数据上，到时候就更方便了
+Recent versions of Nightingale support restricting an alert rule to the current business group when configuring it, which solves this problem to some extent. Attaching the business group directly as a label to time series data will also be supported later, which will make this even easier.
 
-## 016. Telegraf推送数据给n9e-server，如何加上认证机制保证安全？
+## 016. When Telegraf pushes data to n9e-server, how can I add authentication for security?
 
-Telegraf使用datadog的output吐数据给n9e-server（版本要在5.2.1以上）
+Have Telegraf send data to n9e-server using the Datadog output (requires version 5.2.1 or later):
 
 ```toml
 [[outputs.datadog]]
@@ -121,16 +121,16 @@ url = "http://localhost:19000/datadog/api/v1/series"
 apikey = "datadog-api-key"
 ```
 
-n9e-server中加上这个配置：
+Add this configuration to n9e-server:
 
 ```toml
 [BasicAuth]
 apiKey = "datadog-api-key"
 ```
 
-注意：这样配置之后，表示n9e-server的所有请求都走basic auth认证，原来Telegraf通过openTSDB的接口吐数据的链路就走不通了
+Note: with this configuration, all requests to n9e-server go through basic auth, so the original path where Telegraf sends data via the OpenTSDB interface will no longer work.
 
-另外，BasicAuth这个配置段可以加多个，每个一行，比如通过prometheus推数据给n9e-server想加个认证，username设置为admin，password设置为1234，则可以在BasicAuth中加一行：
+In addition, the BasicAuth section can contain multiple entries, one per line. For example, if you want to add authentication for pushing data to n9e-server from Prometheus with username admin and password 1234, add a line to BasicAuth:
 
 ```toml
 [BasicAuth]
@@ -138,19 +138,19 @@ apiKey = "datadog-api-key"
 admin = "1234"
 ```
 
-## 017. 从低版本怎么向高版本升级？
+## 017. How do I upgrade from an older version to a newer one?
 
-首先去github的 [releases](https://github.com/didi/nightingale/releases) 页面 找到自己的版本，然后挨个查看每个比你高的版本，看看各个版本的release log中写了要更新哪些内容，重点关注sql相关的，比如你的版本是5.1.0，当前版本是5.3.0，那你要看 ( 5.1.0, 5.3.0 ]之间的所有版本，从低到高挨个查看，把每个版本的release log中的sql都执行一遍（如果release log中没有提sql语句，说明这几个版本没有DB表结构变更，那更简单了），最后替换n9e二进制和etc下的内容到最新版本，如果你之前etc下有些特殊配置，记得要基于最新的配置文件再修改下
+First, go to the GitHub [releases](https://github.com/ccfos/nightingale/releases) page and find your version, then go through every version newer than yours and check what needs to be updated in each release log, paying particular attention to SQL changes. For example, if you're on 5.1.0 and the current version is 5.3.0, review all versions in (5.1.0, 5.3.0], from oldest to newest, and run the SQL from each version's release log (if a release log mentions no SQL, that version has no DB schema changes, which makes it even simpler). Finally, replace the n9e binary and the contents of etc with the latest version. If you had custom configuration under etc, remember to re-apply it on top of the latest config files.
 
-## 018. telegraf的基本配置和中间件采集的配置都放到一个telegraf.conf中不好管理怎么办？
+## 018. Putting Telegraf's base configuration and middleware collection configs all in one telegraf.conf is hard to manage. What should I do?
 
-telegraf启动的时候支持两个参数`--config`和`--config-directory`，这俩参数可以一并使用，通过`--config`指定主配置文件，通过`--config-directory`指定配置目录，各种非通用的配置，都可以放到配置目录里，每个配置文件以.conf结尾，这样telegraf就可以都识别到了，比如：
+Telegraf supports two startup flags, `--config` and `--config-directory`, which can be used together. Use `--config` to specify the main config file and `--config-directory` to specify a config directory. All non-generic configs can go into the config directory, each file ending in .conf, and Telegraf will pick them all up. For example:
 
 ```shell
 ./usr/bin/telegraf --config etc/telegraf/telegraf.conf --config-directory etc/telegraf.d
 ```
 
-然后我做了一个mysql.conf放到telegraf.d目录下，专门用于监控mysql，内容如下，供大家参考：
+Then I created a mysql.conf in the telegraf.d directory specifically for monitoring MySQL, with the following content for your reference:
 
 ```toml
 [[inputs.mysql]]
@@ -161,25 +161,25 @@ interval_slow = "1m"
 tagexclude = ["innodb_version"]
 ```
 
-## 019. 附加标签是干啥的？怎么用比较好？
+## 019. What are append tags for, and how should I use them?
 
-附加标签和promql中的标签不是一码事，promql中的标签是用于筛选时序数据的，而附加标签，是在告警事件产生之后，附加到告警事件上的，作为告警事件的一个元信息，便于后面的告警屏蔽、订阅、分类等。
+Append tags are not the same as labels in PromQL. Labels in PromQL are used to filter time series data, whereas append tags are attached to an alert event after it is generated, as metadata of the event, to make subsequent muting, subscription and classification easier.
 
-比如 cpu_usage_idle{cpu="cpu-total"} < 15 这个告警规则，产生的告警事件是会自动带有3个标签，__name__、cpu、ident，其中__name__表示指标名称、cpu表示是第几个CPU核心、ident表示机器，看起来信息比较丰富，无需附加额外的标签。
+For example, the alert rule `cpu_usage_idle{cpu="cpu-total"} < 15` produces alert events that automatically carry 3 labels: `__name__`, `cpu` and `ident`, where `__name__` is the metric name, `cpu` is the CPU core, and `ident` is the machine. That's already fairly rich, so no extra tags are needed.
 
-但是另一个promql：system_load1 / system_n_cpus > 2 这个是平均每个CPU核心的负载，这个值是靠除法算出来的，这个promql生成的告警事件中就没有__name__这个标签，此时，我们可以手工加一个附加标签来定义其指标名：__name__=system_load1_per_cpu 这样生成的告警事件信息就更丰富了。
+But another PromQL, `system_load1 / system_n_cpus > 2`, which is the average load per CPU core, is calculated by division, so the alert events it generates have no `__name__` label. In this case, we can manually add an append tag to define the metric name: `__name__=system_load1_per_cpu`, making the generated alert events more informative.
 
-另外，我们也可以在附加标签中附上一些所属服务、团队、地域类的信息，后面就可以基于这些信息做事件聚合、屏蔽、订阅等
+In addition, we can put information such as the owning service, team or region into append tags, and later aggregate, mute or subscribe to events based on it.
 
-## 020. 夜莺可否对接Grafana？
+## 020. Can Nightingale integrate with Grafana?
 
-夜莺无需对接 Grafana，夜莺会把监控数据转存到后端时序库，比如 Prometheus、VictoriaMetrics、M3DB 等，把这些时序库配置为 Grafana 的数据源即可。
+Nightingale doesn't need to integrate with Grafana. Nightingale stores monitoring data in backend time series databases such as Prometheus, VictoriaMetrics, M3DB, etc.; just configure these databases as Grafana data sources.
 
-## 021. 告警事件标签有点多，可否自定义展示？
+## 021. Alert events have a lot of labels. Can I customize how they are displayed?
 
-告警事件的格式，由 `etc/template` 下面的模板来定义，这些模板遵从 Go 的 template 语法，如果想更改事件内容，就修改这些模板即可。
+The format of alert events is defined by the templates under `etc/template`. These templates follow Go template syntax; to change the event content, just modify them.
 
-模板中可以引用哪些变量？可以从这个 [struct](https://github.com/ccfos/nightingale/blob/main/src/models/alert_cur_event.go#L13) 中找到答案。
+Which variables can be referenced in the templates? You can find the answer in this [struct](https://github.com/ccfos/nightingale/blob/main/src/models/alert_cur_event.go#L13).
 
-- 方法1：标签不展示整个 TagsJSON，而是从 TagsMap 中拿具体的个别标签
-- 方法2：告警规则的规则备注可以自定义（v5.8.0+），类似 prometheus 那样写，比如：`监控指标：{{$labels.__name__}} 所属业务组：{{$labels.busigroup}}` 然后修改告警模板，告警模板支持go template语法，可以在tpl中做个判断，如果规则备注不为空，就展示规则备注，不展示标签了，如果规则备注为空，就展示 TagsJSON
+- Option 1: instead of displaying the whole TagsJSON, pick specific labels from TagsMap.
+- Option 2: the rule note of an alert rule can be customized (v5.8.0+), written in the Prometheus style, e.g. `Metric: {{$labels.__name__}} Business group: {{$labels.busigroup}}`. Then modify the alert template — it supports Go template syntax, so you can add a condition in the tpl: if the rule note is not empty, display the rule note instead of the labels; if it is empty, display TagsJSON.

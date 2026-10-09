@@ -1,1 +1,1 @@
-Welcome to the nightingale wiki!
+Welcome to the Nightingale wiki!
